@@ -1,0 +1,48 @@
+.modal-content {
+  width: 90%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 24px;
+  position: relative;
+  z-index: 1000;
+  max-height: 90vh;
+  overflow-y: auto; /* Permite scroll si el contenido es muy largo */
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.7;
+  padding-left: 5px;
+}
+
+.form-group input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #7000ff;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 20px rgba(112, 0, 255, 0.2);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}

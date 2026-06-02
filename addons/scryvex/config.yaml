@@ -1,0 +1,34 @@
+name: Scryvex
+slug: scryvex
+description: Autonomous camera engine for Home Assistant with go2rtc and motion-ready camera entities
+version: 0.1.0
+url: https://github.com/Chrisalvir1/Scryvex
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+host_network: true
+ingress: true
+ingress_port: 1994
+panel_icon: mdi:cctv
+map:
+  - addon_config:rw
+  - share:rw
+ports:
+  1994/tcp: 1994
+  1984/tcp: 1984
+  8554/tcp: 8554
+ports_description:
+  1994/tcp: Scryvex API and web UI
+  1984/tcp: go2rtc HTTP/WebRTC API
+  8554/tcp: go2rtc RTSP server
+options:
+  log_level: info
+  go2rtc_http_port: 1984
+  go2rtc_rtsp_port: 8554
+schema:
+  log_level: list(trace|debug|info|warning|error)
+  go2rtc_http_port: int
+  go2rtc_rtsp_port: int

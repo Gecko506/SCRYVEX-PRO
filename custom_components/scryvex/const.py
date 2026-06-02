@@ -1,0 +1,13 @@
+DOMAIN = "scryvex"
+
+CONF_HOST = "host"
+CONF_API_PORT = "api_port"
+CONF_GO2RTC_RTSP_PORT = "go2rtc_rtsp_port"
+CONF_GO2RTC_HTTP_PORT = "go2rtc_http_port"
+
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_API_PORT = 1994
+DEFAULT_GO2RTC_RTSP_PORT = 8554
+DEFAULT_GO2RTC_HTTP_PORT = 1984
+
+PLATFORMS = ["camera", "binary_sensor"]

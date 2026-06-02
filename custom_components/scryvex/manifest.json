@@ -1,0 +1,11 @@
+{
+  "domain": "scryvex",
+  "name": "Scryvex",
+  "codeowners": ["@Chrisalvir1"],
+  "config_flow": true,
+  "documentation": "https://github.com/Chrisalvir1/Scryvex",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

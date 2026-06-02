@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scryvex",
+        "description": "Connect Home Assistant to the local Scryvex add-on/API.",
+        "data": {
+          "host": "Host",
+          "api_port": "Scryvex API port",
+          "go2rtc_http_port": "go2rtc HTTP port",
+          "go2rtc_rtsp_port": "go2rtc RTSP port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Scryvex."
+    },
+    "abort": {
+      "already_configured": "This Scryvex instance is already configured."
+    }
+  }
+}

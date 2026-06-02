@@ -1,0 +1,244 @@
+/* Scryvex v2.0 - Core Layout System */
+:root {
+  --primary: #7000ff;
+  --primary-hover: #8a2be2;
+  --bg-dark: #050508;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-dim: rgba(255, 255, 255, 0.5);
+}
+
+.app-root {
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  z-index: 10;
+}
+
+/* Sidebar Fix */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: calc(100vh - 40px);
+  margin: 20px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  padding-left: 10px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(112, 0, 255, 0.4);
+}
+
+.logo-text {
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.nav-links li {
+  padding: 15px 20px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.nav-links li:hover, .nav-links li.active {
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.nav-links li.active {
+  border-left: 3px solid var(--primary);
+  background: rgba(112, 0, 255, 0.1);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 20px 0;
+  overflow: hidden;
+}
+
+.header-nav {
+  padding: 25px 40px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Dashboard Layout */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.main-content-card {
+  padding: 30px;
+  border-radius: 24px;
+  min-height: 500px;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-card {
+  padding: 25px;
+  border-radius: 24px;
+}
+
+/* Progress Bars */
+.stat-group {
+  margin-bottom: 20px;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  transition: width 0.5s ease;
+}
+
+/* Action Buttons */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn-wide {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 16px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.action-btn-wide:hover {
+  background: rgba(112, 0, 255, 0.15);
+  border-color: rgba(112, 0, 255, 0.3);
+  transform: scale(1.02);
+}
+
+.action-btn-wide .icon {
+  background: rgba(255, 255, 255, 0.05);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-form select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: inherit;
+}
+
+.modal-form option {
+  background: #111118;
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
