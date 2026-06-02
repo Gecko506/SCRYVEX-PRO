@@ -19,25 +19,22 @@ Scryvex ahora puede compilar como imagen de add-on, levantar API/UI, registrar s
 
 ## Estructura Creada
 
-- `addons/scryvex/`
+- Archivos raíz del add-on:
   - `config.yaml`: manifiesto del add-on.
   - `Dockerfile`: build multi-stage para backend Go, UI React y runtime Home Assistant.
   - `run.sh`: arranca go2rtc y Scryvex.
   - `go2rtc.yaml.example`: configuracion base autonoma de go2rtc.
-  - `README.md`: descripcion del add-on.
+  - `repository.json`: repo de add-ons Home Assistant.
+  - `hacs.json`: metadatos HACS.
+  - `README.md`: arquitectura, alcance y detalles del add-on.
+  - `MIGRATION.md`: limites de migracion.
+  - `AVANCE_SCRYVEX_HOME_ASSISTANT.md`: este documento.
 
 - `custom_components/scryvex/`
   - Integracion HACS con config flow.
   - Entidades `camera`.
   - Entidades `binary_sensor` para movimiento.
   - Cliente API y coordinator para consultar Scryvex.
-
-- Archivos raiz:
-  - `repository.json`: repo de add-ons Home Assistant.
-  - `hacs.json`: metadatos HACS.
-  - `README.md`: arquitectura y alcance.
-  - `MIGRATION.md`: limites de migracion.
-  - `AVANCE_SCRYVEX_HOME_ASSISTANT.md`: este documento.
 
 ## Backend Scryvex
 
@@ -138,7 +135,7 @@ Pasaron:
   - `npm ci && npm run build` dentro de Docker `node:22-bookworm`
 
 - Build Docker del add-on en `amd64`:
-  - `docker build --platform linux/amd64 --build-arg BUILD_FROM=ghcr.io/home-assistant/amd64-base-debian:bookworm -f addons/scryvex/Dockerfile -t scryvex-addon-test .`
+  - `docker build --platform linux/amd64 --build-arg BUILD_FROM=ghcr.io/home-assistant/amd64-base-debian:bookworm -f Dockerfile -t scryvex-addon-test .`
 
 - Prueba de arranque local del contenedor:
   - `GET /api/status` respondio `{"status":"ok","version":"2.1.0-ha"}`.

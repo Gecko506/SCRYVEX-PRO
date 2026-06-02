@@ -32,8 +32,8 @@ RUN apt-get update \
 WORKDIR /app
 COPY --from=backend /out/scryvex /app/scryvex
 COPY --from=frontend /src/ui/dist /app/ui/dist
-COPY addons/scryvex/go2rtc.yaml.example /app/go2rtc.yaml.example
-COPY addons/scryvex/run.sh /run.sh
+COPY go2rtc.yaml.example /app/go2rtc.yaml.example
+COPY run.sh /run.sh
 
 RUN case "${TARGETARCH}" in \
     amd64) GO2RTC_ARCH="amd64" ;; \

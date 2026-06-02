@@ -707,9 +707,9 @@ func syncWyzeAndGo2rtc() {
 
 	go2rtcConfig := env("GO2RTC_CONFIG", "data/go2rtc.yaml")
 	if _, err := os.Stat(go2rtcConfig); os.IsNotExist(err) {
-		if _, err := os.Stat("addons/scryvex/go2rtc.yaml.example"); err == nil {
+		if _, err := os.Stat("go2rtc.yaml.example"); err == nil {
 			_ = os.MkdirAll(filepath.Dir(go2rtcConfig), 0755)
-			data, _ := os.ReadFile("addons/scryvex/go2rtc.yaml.example")
+			data, _ := os.ReadFile("go2rtc.yaml.example")
 			_ = os.WriteFile(go2rtcConfig, data, 0644)
 		}
 	}

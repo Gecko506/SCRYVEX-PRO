@@ -7,7 +7,7 @@ It is autonomous at runtime: the add-on stores its own SQLite database and does 
 
 ## Architecture
 
-- `addons/scryvex`: Home Assistant add-on.
+- Root directory (`config.yaml`, `Dockerfile`, etc.): Home Assistant add-on.
   - Runs the Scryvex API and web UI on port `1994`.
   - Runs go2rtc for RTSP/WebRTC camera restreaming.
   - Stores camera metadata in SQLite under the add-on data directory.
