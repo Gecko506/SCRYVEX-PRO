@@ -45,18 +45,25 @@ class ScryvexCamera(CoordinatorEntity, Camera):
         )
 
     @property
+    def camera(self) -> dict:
+        for camera in self.coordinator.data.get("cameras", []):
+            if camera.get("id") == self._camera.get("id"):
+                return camera
+        return self._camera
+
+    @property
     def is_on(self) -> bool:
-        return bool(self._camera.get("enabled", True))
+        return bool(self.camera.get("enabled", True))
 
     async def stream_source(self) -> str:
         host = self._entry.data.get(CONF_HOST, DEFAULT_HOST)
         port = self._entry.data.get(CONF_GO2RTC_RTSP_PORT, DEFAULT_GO2RTC_RTSP_PORT)
-        return f"rtsp://{host}:{port}/{quote(self._camera.get('name', ''))}"
+        return f"rtsp://{host}:{port}/{quote(self.camera.get('name', ''))}"
 
     async def async_camera_image(self, width: int | None = None, height: int | None = None) -> bytes | None:
         host = self._entry.data.get(CONF_HOST, DEFAULT_HOST)
         port = self._entry.data.get(CONF_GO2RTC_HTTP_PORT, DEFAULT_GO2RTC_HTTP_PORT)
-        src = quote(self._camera.get("name", ""))
+        src = quote(self.camera.get("name", ""))
         url = f"http://{host}:{port}/api/frame.jpeg?src={src}"
         session = async_get_clientsession(self.coordinator.hass)
         async with session.get(url) as response:

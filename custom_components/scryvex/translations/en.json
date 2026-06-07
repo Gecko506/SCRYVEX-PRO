@@ -18,5 +18,27 @@
     "abort": {
       "already_configured": "This Scryvex instance is already configured."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Add Scryvex camera",
+        "description": "Add a native Scryvex camera source. Supported handlers include RTSP, ONVIF, Google, Ring, VicoHome, Wyze, Tapo and Tuya.",
+        "data": {
+          "name": "Camera name",
+          "url": "Source URL or identifier",
+          "type": "Camera type",
+          "has_auth": "Uses authentication",
+          "auth_data": "Authentication data"
+        },
+        "data_description": {
+          "url": "Use an RTSP URL for RTSP cameras, an ONVIF endpoint for ONVIF cameras, or the source identifier expected by the selected native Scryvex handler.",
+          "auth_data": "Optional JSON object or raw token. Leave empty for cameras that do not require credentials."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Scryvex."
+    }
   }
 }

@@ -1,0 +1,87 @@
+add_camera:
+  name: Add camera
+  description: Add a native Scryvex camera source.
+  fields:
+    name:
+      name: Name
+      description: Camera name shown in Home Assistant and used by go2rtc.
+      required: true
+      selector:
+        text:
+    url:
+      name: URL
+      description: RTSP URL, ONVIF endpoint, cloud source identifier, or native stream URL handled by Scryvex.
+      required: true
+      selector:
+        text:
+    type:
+      name: Camera type
+      description: Native camera handler used by Scryvex.
+      default: rtsp
+      selector:
+        select:
+          options:
+            - generic
+            - rtsp
+            - onvif
+            - ring
+            - wyze
+            - tapo
+            - vicohome
+            - google
+            - tuya
+    has_auth:
+      name: Uses authentication
+      description: Enable when the camera source needs credentials or token data.
+      default: false
+      selector:
+        boolean:
+    auth_data:
+      name: Authentication data
+      description: Optional JSON object or raw token used by the selected native handler.
+      selector:
+        text:
+          multiline: true
+
+delete_camera:
+  name: Delete camera
+  description: Remove a camera from Scryvex.
+  fields:
+    camera_id:
+      name: Camera ID
+      description: Numeric camera ID from Scryvex.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+
+restore_camera:
+  name: Restore camera
+  description: Restore a deleted Scryvex camera.
+  fields:
+    camera_id:
+      name: Camera ID
+      description: Numeric camera ID from Scryvex.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+
+toggle_ai:
+  name: Toggle AI
+  description: Enable or disable the Scryvex motion/AI sensor for a camera.
+  fields:
+    camera_id:
+      name: Camera ID
+      description: Numeric camera ID from Scryvex.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+
+diagnostics:
+  name: Diagnostics
+  description: Return Scryvex integration version, build, and camera count.

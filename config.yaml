@@ -1,8 +1,8 @@
 name: Scryvex
 slug: scryvex
 description: Autonomous camera engine for Home Assistant with go2rtc and motion-ready camera entities
-version: 0.1.0
-url: https://github.com/Chrisalvir1/Scryvex
+version: 0.2.0
+url: https://github.com/Gecko506/SCRYVEX-PRO
 arch:
   - aarch64
   - amd64
